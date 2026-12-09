@@ -4,19 +4,19 @@
 
 [ไทย](README.md) / [English](README.en.md) / **[한국어](README.ko.md)**
 
-[![ZIP 다운로드 v2.3.0](https://img.shields.io/badge/ZIP%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20v2.3.0-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tj9911/Gogi-Snap/releases/download/v2.3.0/Gogi-Snap-v2.3.0.zip)
+[![ZIP 다운로드 v2.4.0](https://img.shields.io/badge/ZIP%20%EB%8B%A4%EC%9A%B4%EB%A1%9C%EB%93%9C%20v2.4.0-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tj9911/Gogi-Snap/releases/download/v2.4.0/Gogi-Snap-v2.4.0.zip)
 
 웹 페이지 전체를 캡처하는 Chrome 확장 프로그램입니다. 캡처 이미지를 자르고 텍스트와 형광펜 표시를 추가한 뒤 PNG 또는 여러 페이지의 PDF로 저장할 수 있습니다. 이미지 처리는 기기에서 이루어집니다.
 
 메뉴와 알림은 Chrome의 표시 언어를 따릅니다. 태국어, 영어, 한국어를 지원하며 다른 언어에서는 영어로 표시됩니다.
 
-## 편집 화면 예시
+## 편집 화면 예시 · v2.3.0
 
 ![한국어 메뉴와 한글 텍스트, 분홍색과 파란색 형광펜 표시가 있는 Gogi Snap 편집 화면](docs/editor-preview-ko.png)
 
 ## Windows용 Chrome에 설치하기
 
-1. [Release v2.3.0](https://github.com/tj9911/Gogi-Snap/releases/tag/v2.3.0)의 **Assets**에서 `Gogi-Snap-v2.3.0.zip`을 다운로드하세요.
+1. [Release v2.4.0](https://github.com/tj9911/Gogi-Snap/releases/tag/v2.4.0)의 **Assets**에서 `Gogi-Snap-v2.4.0.zip`을 다운로드하세요.
 2. ZIP 파일을 보관할 폴더에 압축 해제하세요.
 3. Chrome에서 `chrome://extensions`를 열고 **개발자 모드**(Developer mode)를 켜세요.
 4. **압축해제된 확장 프로그램을 로드합니다.**(Load unpacked)를 클릭하고 `manifest.json`이 있는 `Gogi-Snap` 폴더를 선택하세요.
@@ -31,6 +31,8 @@
 - **텍스트**를 선택하고 드래그로 상자를 만든 뒤 입력하세요. **B**, **I**, **U**는 굵게, 기울임꼴, 밑줄에 해당합니다. 상자를 드래그하면 이동하고 모서리를 드래그하면 글자 크기를 바꿀 수 있습니다.
 - **글자 색상**과 **상자 배경색**을 각각 지정할 수 있습니다. 배경을 투명하게 하려면 **상자 배경 사용**을 해제하세요.
 - **형광펜**을 선택하고 색상을 지정한 뒤 이미지 위에서 드래그하세요. 기존 표시를 클릭하면 해당 색상을 바꿀 수 있습니다. **실행 취소**를 누르면 편집을 되돌릴 수 있습니다.
+- **브러시**를 선택하고 색상과 크기를 정한 뒤 드래그하여 불투명한 선을 그리세요. 브러시 색상은 형광펜 색상과 별도로 설정합니다.
+- **흐리게** 또는 **모자이크**를 선택하고 브러시 크기를 조절한 뒤 캡처한 이미지 위에서 드래그하세요. 세 도구 모두 **실행 취소**를 지원합니다.
 - **PNG 저장** 또는 **PDF 저장**을 눌러 전체 페이지나 자른 영역을 내보내세요. 긴 이미지는 PDF에서 여러 A4 페이지에 걸쳐 저장됩니다.
 
 ## 캡처 제한과 권한

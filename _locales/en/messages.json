@@ -32,6 +32,15 @@
   "tool_text": {
     "message": "Text"
   },
+  "tool_brush": {
+    "message": "Brush"
+  },
+  "tool_blur": {
+    "message": "Blur"
+  },
+  "tool_mosaic": {
+    "message": "Mosaic"
+  },
   "tool_highlight": {
     "message": "Highlight"
   },
@@ -86,6 +95,12 @@
   "use_box_background": {
     "message": "Use box background"
   },
+  "brush_color": {
+    "message": "Brush color"
+  },
+  "stroke_width": {
+    "message": "Stroke width"
+  },
   "highlight_color": {
     "message": "Highlight color"
   },
@@ -112,6 +127,15 @@
   },
   "hint_text": {
     "message": "Drag to create a text box. Drag the box to move it or pull a corner to resize the text."
+  },
+  "hint_brush": {
+    "message": "Drag to paint an opaque stroke."
+  },
+  "hint_blur": {
+    "message": "Drag to blur part of the screenshot."
+  },
+  "hint_mosaic": {
+    "message": "Drag to pixelate part of the screenshot."
   },
   "hint_highlight": {
     "message": "Drag to highlight or click an existing stroke to change its color."
@@ -158,6 +182,15 @@
   },
   "highlight_selected": {
     "message": "Highlight selected. You can change its color."
+  },
+  "brush_added": {
+    "message": "Brush stroke added."
+  },
+  "blur_added": {
+    "message": "Blur added."
+  },
+  "mosaic_added": {
+    "message": "Mosaic added."
   },
   "highlight_added": {
     "message": "Highlight added"

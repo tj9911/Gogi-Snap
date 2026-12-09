@@ -27,6 +27,9 @@
           <button type="button" data-tool="crop" data-i18n="tool_crop" aria-pressed="false"></button>
           <button type="button" data-tool="text" data-i18n="tool_text" aria-pressed="false"></button>
           <button type="button" data-tool="highlight" data-i18n="tool_highlight" aria-pressed="false"></button>
+          <button type="button" data-tool="brush" data-i18n="tool_brush" aria-pressed="false"></button>
+          <button type="button" data-tool="blur" data-i18n="tool_blur" aria-pressed="false"></button>
+          <button type="button" data-tool="mosaic" data-i18n="tool_mosaic" aria-pressed="false"></button>
         </div>
         <div class="tools">
           <button id="done-crop" class="primary" data-i18n="done_crop" hidden disabled></button>
@@ -53,12 +56,18 @@
         <div id="highlight-options" class="tools" hidden>
           <label class="color-field"><span data-i18n="highlight_color"></span> <input id="highlight-color" type="color" value="#ffdc19"></label>
         </div>
+        <div id="brush-options" class="tools" hidden>
+          <label id="brush-color-option" class="color-field"><span data-i18n="brush_color"></span> <input id="brush-color" type="color" value="#ef443b"></label>
+          <label class="color-field"><span data-i18n="stroke_width"></span> <input id="stroke-width" type="range" min="4" max="192" step="2" value="14"></label>
+          <output id="stroke-width-value" for="stroke-width"></output>
+        </div>
         <span id="hint" data-i18n="hint_pan"></span>
       </div>
       <div class="preview" id="preview" tabindex="0" data-i18n-aria="preview">
         <div id="frame" data-tool="pan">
           <div id="scene">
             <img id="shot" data-i18n-alt="full_page_image" draggable="false">
+            <svg id="image-effects" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
             <svg id="annotations" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
             <div id="box" hidden></div>
             <div id="layer-box" hidden>

@@ -32,6 +32,15 @@
   "tool_text": {
     "message": "ข้อความ"
   },
+  "tool_brush": {
+    "message": "แปรง"
+  },
+  "tool_blur": {
+    "message": "เบลอ"
+  },
+  "tool_mosaic": {
+    "message": "โมเสค"
+  },
   "tool_highlight": {
     "message": "ไฮไลต์"
   },
@@ -86,6 +95,12 @@
   "use_box_background": {
     "message": "ใช้พื้นกล่อง"
   },
+  "brush_color": {
+    "message": "สีแปรง"
+  },
+  "stroke_width": {
+    "message": "ขนาดหัวแปรง"
+  },
   "highlight_color": {
     "message": "สีไฮไลต์"
   },
@@ -112,6 +127,15 @@
   },
   "hint_text": {
     "message": "ลากสร้างกล่องแล้วพิมพ์ ลากกล่องเพื่อย้าย หรือลากมุมเพื่อปรับขนาดตัวอักษร"
+  },
+  "hint_brush": {
+    "message": "ลากเพื่อวาดเส้นสีทึบ"
+  },
+  "hint_blur": {
+    "message": "ลากระบายเพื่อเบลอเฉพาะส่วน"
+  },
+  "hint_mosaic": {
+    "message": "ลากระบายเพื่อทำโมเสคเฉพาะส่วน"
   },
   "hint_highlight": {
     "message": "ลากเพื่อระบายไฮไลต์ หรือคลิกเส้นเดิมเพื่อเปลี่ยนสี"
@@ -158,6 +182,15 @@
   },
   "highlight_selected": {
     "message": "เลือกไฮไลต์แล้ว เปลี่ยนสีได้"
+  },
+  "brush_added": {
+    "message": "เพิ่มเส้นแปรงแล้ว"
+  },
+  "blur_added": {
+    "message": "เพิ่มเบลอแล้ว"
+  },
+  "mosaic_added": {
+    "message": "เพิ่มโมเสคแล้ว"
   },
   "highlight_added": {
     "message": "เพิ่มไฮไลต์แล้ว"

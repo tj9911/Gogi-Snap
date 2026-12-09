@@ -1,4 +1,5 @@
 import {fraction, pixels} from "./geometry.mjs";
+import {ImageEffects} from "./image-effects.mjs";
 import {makePdf} from "./pdf.mjs";
 import {textFamily, textFont, textOutline, textLayout} from "./text-layout.mjs";
 
@@ -13,6 +14,7 @@ for (const [data, attribute] of Object.entries({aria: "aria-label", title: "titl
 const get = id => document.getElementById(id);
 const shot = get("shot"), frame = get("frame"), scene = get("scene");
 const preview = get("preview"), overlay = get("annotations"), status = get("status");
+const effectsOverlay = get("image-effects"), effects = new ImageEffects(shot);
 const box = get("box"), layerBox = get("layer-box"), textInput = get("text-input");
 const doneCrop = get("done-crop"), undo = get("undo"), reset = get("reset");
 const savePng = get("save-png"), savePdf = get("save-pdf");
@@ -21,6 +23,10 @@ const toolButtons = [...document.querySelectorAll("button[data-tool]")];
 const formatButtons = [...document.querySelectorAll("[data-format]")];
 const textColorInput = get("text-color"), textBackground = get("text-background"), textFill = get("text-fill");
 const highlightColorInput = get("highlight-color");
+const brushColorInput = get("brush-color"), strokeWidthInput = get("stroke-width");
+const strokeWidthValue = get("stroke-width-value");
+const paintWidths = {brush: 14, blur: 56, mosaic: 64};
+const effectTools = new Set(["blur", "mosaic"]);
 const textPaintControls = new Map([
   [textColorInput, "color"], [textBackground, "background"], [textFill, "backgroundEnabled"]
 ]);
@@ -38,7 +44,10 @@ const hints = {
   pan: t("hint_pan"),
   crop: t("hint_crop"),
   text: t("hint_text"),
-  highlight: t("hint_highlight")
+  highlight: t("hint_highlight"),
+  brush: t("hint_brush"),
+  blur: t("hint_blur"),
+  mosaic: t("hint_mosaic")
 };
 const historyStack = [];
 const annotations = [];
@@ -72,7 +81,7 @@ function updateControls() {
   textBackground.value = background;
   textFill.checked = backgroundEnabled;
   highlightColorInput.value = selectedHighlight?.color ?? highlightBrushColor;
-  for (const field of [...textPaintControls.keys(), highlightColorInput]) {
+  for (const field of [...textPaintControls.keys(), highlightColorInput, brushColorInput, strokeWidthInput]) {
     field.disabled = saving || Boolean(gesture);
   }
   textInput.disabled = saving;
@@ -168,9 +177,20 @@ function setTool(value, previous = activeView()) {
   get("hint").textContent = hints[value];
   get("text-options").hidden = value !== "text";
   get("highlight-options").hidden = value !== "highlight";
+  const width = paintWidths[value];
+  get("brush-options").hidden = width === undefined;
+  get("brush-color-option").hidden = value !== "brush";
+  if (width !== undefined) {
+    strokeWidthInput.value = width;
+    strokeWidthValue.value = width + " px";
+  }
   refreshView(previous);
 }
 for (const button of toolButtons) button.addEventListener("click", () => setTool(button.dataset.tool));
+strokeWidthInput.addEventListener("input", () => {
+  paintWidths[tool] = strokeWidthInput.valueAsNumber;
+  strokeWidthValue.value = paintWidths[tool] + " px";
+});
 
 function cropState() {
   return {kind: "crop", selection, appliedCrop};
@@ -384,7 +404,8 @@ function undoEdit() {
     Object.assign(layer, action.previous);
     if (action.kind === "remove") {
       annotations.splice(action.index, 0, layer);
-      overlay.insertBefore(layer.node, annotations[action.index + 1]?.node ?? null);
+      const next = annotations.slice(action.index + 1).find(other => !effectTools.has(other.type));
+      overlay.insertBefore(layer.node, next?.node ?? null);
     }
     drawTextPreview(layer);
     if (tool === "text") selectedText = layer;
@@ -455,14 +476,37 @@ function highlightAt(point) {
   }));
 }
 
-function addHighlightPoint(point) {
+function startStroke(type, anchor) {
+  let layer;
+  if (effectTools.has(type)) {
+    layer = effects.create(type, paintWidths[type], anchor);
+    effectsOverlay.append(layer.node);
+    effects.addSegment(layer, anchor, anchor);
+  } else {
+    const highlighted = type === "highlight";
+    const color = highlighted ? highlightColorInput.value : brushColorInput.value;
+    const width = highlighted ? highlightWidth : paintWidths.brush;
+    const node = element("path", {
+      fill: "none", stroke: color, opacity: highlighted ? highlightOpacity : 1,
+      "stroke-width": width, "stroke-linecap": "round", "stroke-linejoin": "round"
+    });
+    layer = {type, color, width, points: [anchor], node, pathNode: node};
+    overlay.append(node);
+  }
+  const xy = anchor.x + " " + anchor.y;
+  gesture.path = "M" + xy + " L" + xy;
+  layer.pathNode.setAttribute("d", gesture.path);
+  return layer;
+}
+
+function extendStroke(point) {
   const {layer} = gesture;
-  const points = layer.points;
-  const previous = points.at(-1);
+  const previous = layer.points.at(-1);
   if (Math.hypot(point.x - previous.x, point.y - previous.y) < 0.5) return;
-  points.push(point);
+  layer.points.push(point);
   gesture.path += " L" + point.x + " " + point.y;
-  layer.node.setAttribute("d", gesture.path);
+  layer.pathNode.setAttribute("d", gesture.path);
+  if (effectTools.has(layer.type)) effects.addSegment(layer, previous, point);
 }
 
 function textAt({x, y}) {
@@ -501,8 +545,8 @@ function updateGesture() {
     gesture.rect = pixels(gesture.origin, point, shot.naturalWidth, shot.naturalHeight);
     if (gesture.type === "crop") showSelection(gesture.rect);
     else showTextBox();
-  } else if (gesture.type === "highlight") {
-    addHighlightPoint(imagePosition(point));
+  } else if (gesture.layer?.points) {
+    extendStroke(imagePosition(point));
   } else {
     const {layer, initial, anchor, corner, type} = gesture;
     const imagePoint = imagePosition(point);
@@ -545,19 +589,24 @@ function finishGesture(commit) {
       message(t("crop_selected"));
     }
     showSelection();
-  } else if (done.type === "highlight") {
-    const dragged = done.layer.points.some(({x, y}) => Math.hypot(x - done.anchor.x, y - done.anchor.y) * zoom > 3);
-    const existing = commit && !dragged ? highlightAt(done.anchor) : undefined;
-    if (existing) {
-      done.layer.node.remove();
-      selectHighlight(existing);
-      message(t("highlight_selected"));
-    } else if (commit) {
-      annotations.push(done.layer);
-      historyStack.push({kind: "add", layer: done.layer});
-      selectHighlight();
-      message(t("highlight_added"));
-    } else done.layer.node.remove();
+  } else if (done.layer?.points) {
+    const {layer} = done;
+    if (!commit) layer.node.remove();
+    else {
+      const existing = layer.type === "highlight" &&
+        !layer.points.some(({x, y}) => Math.hypot(x - done.anchor.x, y - done.anchor.y) * zoom > 3)
+        ? highlightAt(done.anchor) : undefined;
+      if (existing) {
+        layer.node.remove();
+        selectHighlight(existing);
+        message(t("highlight_selected"));
+      } else {
+        annotations.push(layer);
+        historyStack.push({kind: "add", layer});
+        if (layer.type === "highlight") selectHighlight();
+        message(t(layer.type + "_added"));
+      }
+    }
   } else if (done.type === "text-create") {
     const rect = done.rect;
     if (commit && rect && rect.w * zoom >= 5 && rect.h * zoom >= 5) {
@@ -602,16 +651,8 @@ frame.addEventListener("pointerdown", event => {
       if (layer) Object.assign(gesture, {type: corner ? "text-resize" : "text-move", layer, initial: textState(layer), corner});
       else gesture.type = "text-create";
       showTextBox();
-    } else if (tool === "highlight") {
-      const {x, y} = anchor;
-      const color = highlightColorInput.value;
-      gesture.path = "M" + x + " " + y + " L" + x + " " + y;
-      const node = element("path", {
-        d: gesture.path, fill: "none", stroke: color, opacity: highlightOpacity,
-        "stroke-width": highlightWidth, "stroke-linecap": "round", "stroke-linejoin": "round"
-      });
-      gesture.layer = {type: "highlight", points: [{x, y}], color, node};
-      overlay.append(node);
+    } else if (tool === "highlight" || paintWidths[tool] !== undefined) {
+      gesture.layer = startStroke(tool, anchor);
     }
     gesture.animation = requestAnimationFrame(autoScroll);
   }
@@ -657,20 +698,29 @@ function render(crop, top, height) {
   context.lineJoin = "round";
   context.lineCap = "round";
 
+  const region = {left: crop.x, top: crop.y + top, right: crop.x + crop.w, bottom: crop.y + top + height};
+  // Effects operate on the captured pixels. Text, highlights and brush strokes stay above them.
   for (const layer of annotations) {
+    if (effectTools.has(layer.type)) effects.draw(context, layer, region);
+  }
+  for (const layer of annotations) {
+    if (effectTools.has(layer.type)) continue;
     context.beginPath();
-    if (layer.type === "highlight") {
-      const [first, ...rest] = layer.points;
-      context.globalAlpha = highlightOpacity;
-      if (rest.length) {
+    if (layer.points) {
+      const first = layer.points[0];
+      context.globalAlpha = layer.type === "highlight" ? highlightOpacity : 1;
+      if (layer.points.length > 1) {
         context.strokeStyle = layer.color;
-        context.lineWidth = highlightWidth;
+        context.lineWidth = layer.width;
         context.moveTo(first.x, first.y);
-        for (const {x, y} of rest) context.lineTo(x, y);
+        for (let index = 1; index < layer.points.length; index++) {
+          const {x, y} = layer.points[index];
+          context.lineTo(x, y);
+        }
         context.stroke();
       } else {
         context.fillStyle = layer.color;
-        context.arc(first.x, first.y, highlightWidth / 2, 0, Math.PI * 2);
+        context.arc(first.x, first.y, layer.width / 2, 0, Math.PI * 2);
         context.fill();
       }
       context.globalAlpha = 1;
@@ -768,7 +818,9 @@ if (source.startsWith("error=")) {
       await request({done: true}).catch(() => {});
     }
     history.replaceState(null, "", location.pathname);
-    overlay.setAttribute("viewBox", "0 0 " + shot.naturalWidth + " " + shot.naturalHeight);
+    const viewBox = "0 0 " + shot.naturalWidth + " " + shot.naturalHeight;
+    overlay.setAttribute("viewBox", viewBox);
+    effectsOverlay.setAttribute("viewBox", viewBox);
     get("workspace").hidden = false;
     ready = true;
     setZoom(fitWidth(), true, true);

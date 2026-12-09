@@ -84,8 +84,10 @@ button:disabled { opacity: .45; cursor: default; }
 #frame[data-tool="text"] { cursor: text; }
 #frame.dragging[data-tool="text"] { cursor: crosshair; }
 #scene { position: absolute; }
-#shot, #annotations { display: block; width: 100%; height: 100%; pointer-events: none; }
-#annotations { position: absolute; inset: 0; overflow: hidden; }
+#brush-options input[type="range"] { width: clamp(80px, 14vw, 144px); accent-color: #a7efce; }
+#stroke-width-value { min-width: 50px; font-variant-numeric: tabular-nums; }
+#shot, #image-effects, #annotations { display: block; width: 100%; height: 100%; pointer-events: none; }
+#image-effects, #annotations { position: absolute; inset: 0; overflow: hidden; }
 #annotations .selected-highlight { filter: drop-shadow(0 0 2px #fff); }
 #box {
   position: absolute;

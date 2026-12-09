@@ -4,19 +4,19 @@
 
 [ไทย](README.md) / **[English](README.en.md)** / [한국어](README.ko.md)
 
-[![Download ZIP v2.3.0](https://img.shields.io/badge/Download%20ZIP%20v2.3.0-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tj9911/Gogi-Snap/releases/download/v2.3.0/Gogi-Snap-v2.3.0.zip)
+[![Download ZIP v2.4.0](https://img.shields.io/badge/Download%20ZIP%20v2.4.0-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tj9911/Gogi-Snap/releases/download/v2.4.0/Gogi-Snap-v2.4.0.zip)
 
 A Chrome extension that captures entire web pages. Crop screenshots, add text and highlights, and save them as PNGs or multipage PDFs. Gogi Snap processes images on your device.
 
 Menus and alerts follow Chrome's display language. Gogi Snap supports Thai, English, and Korean, with English as the fallback.
 
-## Editor preview
+## Editor preview · v2.3.0
 
 ![Gogi Snap editor with English menus, Thai and English text, and pink and blue highlights](docs/editor-preview-en.png)
 
 ## Install in Chrome on Windows
 
-1. Open [Release v2.3.0](https://github.com/tj9911/Gogi-Snap/releases/tag/v2.3.0) and download `Gogi-Snap-v2.3.0.zip` under **Assets**.
+1. Open [Release v2.4.0](https://github.com/tj9911/Gogi-Snap/releases/tag/v2.4.0) and download `Gogi-Snap-v2.4.0.zip` under **Assets**.
 2. Extract the ZIP to a folder you want to keep.
 3. Open `chrome://extensions` and turn on **Developer mode**.
 4. Click **Load unpacked** and select the `Gogi-Snap` folder containing `manifest.json`.
@@ -31,6 +31,8 @@ If you previously loaded another version, you can disable it in `chrome://extens
 - Choose **Text**, drag to create a text box, and type. Use **B**, **I**, or **U** for bold, italic, or underlined text. Drag the box to move it or pull a corner to resize the text.
 - Set **Text color** and **Box background** independently. Clear **Use box background** for a transparent box.
 - Choose **Highlight**, set a color, and drag over the image. Click an existing stroke to change its color. Use **Undo** to reverse an edit.
+- Choose **Brush**, set its color and width, then drag to draw an opaque stroke. Brush color is independent of highlight color.
+- Choose **Blur** or **Mosaic**, adjust the brush width, and drag over part of the capture. All three tools support **Undo**.
 - Click **Save PNG** or **Save PDF** to export the full page or the cropped image. Long screenshots span multiple A4 pages in PDF.
 
 ## Capture limits and permissions
