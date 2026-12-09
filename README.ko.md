@@ -10,9 +10,9 @@
 
 메뉴와 알림은 Chrome의 표시 언어를 따릅니다. 태국어, 영어, 한국어를 지원하며 다른 언어에서는 영어로 표시됩니다.
 
-## 편집 화면 예시 · v2.3.0
+## 편집 화면 예시 · v2.4.0
 
-![한국어 메뉴와 한글 텍스트, 분홍색과 파란색 형광펜 표시가 있는 Gogi Snap 편집 화면](docs/editor-preview-ko.png)
+![한국어 메뉴와 불투명 브러시, 흐리게, 모자이크 예시가 있는 Gogi Snap v2.4.0 편집 화면](docs/editor-preview-v2.4.0-ko.png)
 
 ## Windows용 Chrome에 설치하기
 

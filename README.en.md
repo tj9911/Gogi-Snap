@@ -10,9 +10,9 @@ A Chrome extension that captures entire web pages. Crop screenshots, add text an
 
 Menus and alerts follow Chrome's display language. Gogi Snap supports Thai, English, and Korean, with English as the fallback.
 
-## Editor preview · v2.3.0
+## Editor preview · v2.4.0
 
-![Gogi Snap editor with English menus, Thai and English text, and pink and blue highlights](docs/editor-preview-en.png)
+![Gogi Snap v2.4.0 editor with English menus and examples of opaque brush strokes, blur, and mosaic](docs/editor-preview-v2.4.0-en.png)
 
 ## Install in Chrome on Windows
 
