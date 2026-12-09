@@ -2,6 +2,8 @@
 
 # Gogi Snap
 
+**[ไทย](README.md)** / [English](README.en.md) / [한국어](README.ko.md)
+
 [![ดาวน์โหลด ZIP v2.3.0](https://img.shields.io/badge/%E0%B8%94%E0%B8%B2%E0%B8%A7%E0%B8%99%E0%B9%8C%E0%B9%82%E0%B8%AB%E0%B8%A5%E0%B8%94%20ZIP%20v2.3.0-238636?style=for-the-badge&logo=github&logoColor=white)](https://github.com/tj9911/Gogi-Snap/releases/download/v2.3.0/Gogi-Snap-v2.3.0.zip)
 
 ส่วนขยาย Chrome สำหรับแคปหน้าเว็บทั้งหน้า ครอป ใส่ข้อความไทยหรืออังกฤษ และไฮไลต์ แล้วบันทึกเป็น PNG หรือ PDF แบบหลายหน้า ภาพทั้งหมดประมวลผลในเครื่อง
