@@ -2,6 +2,14 @@ import {fraction, pixels} from "./geometry.mjs";
 import {makePdf} from "./pdf.mjs";
 import {textFamily, textFont, textOutline, textLayout} from "./text-layout.mjs";
 
+const t = (key, ...values) => chrome.i18n.getMessage(key, values.map(String));
+document.documentElement.lang = t("ui_language");
+for (const node of document.querySelectorAll("[data-i18n]")) node.textContent = t(node.dataset.i18n);
+for (const [data, attribute] of Object.entries({aria: "aria-label", title: "title", alt: "alt", placeholder: "placeholder"})) {
+  const key = "data-i18n-" + data;
+  for (const node of document.querySelectorAll("[" + key + "]")) node.setAttribute(attribute, t(node.getAttribute(key)));
+}
+
 const get = id => document.getElementById(id);
 const shot = get("shot"), frame = get("frame"), scene = get("scene");
 const preview = get("preview"), overlay = get("annotations"), status = get("status");
@@ -27,10 +35,10 @@ const highlightWidth = 28;
 const minZoom = 0.06;
 const maxZoom = 4;
 const hints = {
-  pan: "ลากภาพหรือใช้ล้อเมาส์เพื่อเลื่อน",
-  crop: "ลากกรอบครอป แล้วกด Done Crop เพื่อดูภาพหลังตัด",
-  text: "ลากสร้างกล่องแล้วพิมพ์ ลากกล่องเพื่อย้าย หรือลากมุมเพื่อปรับขนาดตัวอักษร",
-  highlight: "ลากเพื่อระบายไฮไลต์ หรือคลิกเส้นเดิมเพื่อเปลี่ยนสี"
+  pan: t("hint_pan"),
+  crop: t("hint_crop"),
+  text: t("hint_text"),
+  highlight: t("hint_highlight")
 };
 const historyStack = [];
 const annotations = [];
@@ -54,7 +62,7 @@ function updateControls() {
   doneCrop.disabled = saving || !selection || Boolean(gesture);
   for (const button of toolButtons) button.disabled = saving;
   editTextButton.disabled = !selectedText || saving || Boolean(gesture);
-  editTextButton.textContent = editing ? "เสร็จสิ้นข้อความ" : "แก้ข้อความ";
+  editTextButton.textContent = t(editing ? "finish_text" : "edit_text");
   for (const button of formatButtons) {
     button.disabled = !selectedText || saving || Boolean(gesture);
     button.setAttribute("aria-pressed", String(Boolean(selectedText?.[button.dataset.format])));
@@ -69,7 +77,7 @@ function updateControls() {
   }
   textInput.disabled = saving;
   get("dimensions").textContent = ready
-    ? (selection ? "พื้นที่ครอป " + selection.w + " × " + selection.h : "ทั้งหน้า " + shot.naturalWidth + " × " + shot.naturalHeight) + " px"
+    ? t(selection ? "crop_dimensions" : "full_dimensions", selection?.w ?? shot.naturalWidth, selection?.h ?? shot.naturalHeight)
     : "";
 }
 
@@ -174,7 +182,7 @@ function clearCrop() {
   historyStack.push(cropState());
   selection = appliedCrop = undefined;
   refreshView(previous);
-  message("กลับมาใช้ภาพทั้งหน้า");
+  message(t("crop_cleared"));
 }
 
 doneCrop.addEventListener("click", () => {
@@ -185,7 +193,7 @@ doneCrop.addEventListener("click", () => {
     appliedCrop = selection;
   }
   setTool("pan", previous);
-  message("แสดงภาพหลังตัดแล้ว");
+  message(t("crop_applied"));
 });
 reset.addEventListener("click", clearCrop);
 
@@ -300,7 +308,7 @@ function finishTextEdit() {
   } else {
     if (isNew) historyStack.push({kind: "add", layer});
     else recordTextChange(layer, previous);
-    message("บันทึกข้อความบนภาพแล้ว");
+    message(t("text_saved"));
   }
   showTextBox();
   updateControls();
@@ -382,7 +390,7 @@ function undoEdit() {
     if (tool === "text") selectedText = layer;
   }
   refreshView(previous);
-  message("ย้อนกลับแล้ว");
+  message(t("undone"));
 }
 undo.addEventListener("click", undoEdit);
 
@@ -432,7 +440,7 @@ highlightColorInput.addEventListener("change", () => {
   if (selectedHighlight && selectedHighlight.color !== highlightBrushColor) {
     historyStack.push({kind: "highlight-color", layer: selectedHighlight, previous: selectedHighlight.color});
     setHighlightColor(selectedHighlight, highlightBrushColor);
-    message("เปลี่ยนสีไฮไลต์แล้ว");
+    message(t("highlight_changed"));
   }
   updateControls();
 });
@@ -534,7 +542,7 @@ function finishGesture(commit) {
     if (commit && done.rect && done.rect.w >= 2 && done.rect.h >= 2) {
       historyStack.push(cropState());
       selection = done.rect;
-      message("เลือกพื้นที่แล้ว กด Done Crop เพื่อดูภาพหลังตัด");
+      message(t("crop_selected"));
     }
     showSelection();
   } else if (done.type === "highlight") {
@@ -543,12 +551,12 @@ function finishGesture(commit) {
     if (existing) {
       done.layer.node.remove();
       selectHighlight(existing);
-      message("เลือกไฮไลต์แล้ว เปลี่ยนสีได้");
+      message(t("highlight_selected"));
     } else if (commit) {
       annotations.push(done.layer);
       historyStack.push({kind: "add", layer: done.layer});
       selectHighlight();
-      message("เพิ่มไฮไลต์แล้ว");
+      message(t("highlight_added"));
     } else done.layer.node.remove();
   } else if (done.type === "text-create") {
     const rect = done.rect;
@@ -700,7 +708,7 @@ async function save(format) {
   updateControls();
   const crop = selection ?? {x: 0, y: 0, w: shot.naturalWidth, h: shot.naturalHeight};
   const label = format.toUpperCase();
-  message("กำลังเตรียม " + label + "…");
+  message(t("export_preparing", label));
 
   try {
     let blob;
@@ -710,7 +718,7 @@ async function save(format) {
       canvas.width = canvas.height = 1;
     } else {
       blob = await makePdf(crop.w, crop.h, (top, height) => render(crop, top, height),
-        (page, count) => message("กำลังเตรียม PDF หน้า " + page + " / " + count));
+        (page, count) => message(t("export_pdf_progress", page, count)));
     }
     if (!blob?.size) throw new Error("Empty export");
     const url = URL.createObjectURL(blob);
@@ -721,9 +729,9 @@ async function save(format) {
     link.click();
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    message("เริ่มดาวน์โหลด " + label + " แล้ว");
+    message(t("export_started", label));
   } catch {
-    message("บันทึก " + label + " ไม่สำเร็จ ลองบันทึกอีกครั้งหรือเลือกพื้นที่เล็กลง", true);
+    message(t("export_failed", label), true);
   } finally {
     saving = false;
     updateControls();
@@ -734,8 +742,8 @@ savePdf.addEventListener("click", () => save("pdf"));
 
 const source = location.hash.slice(1);
 if (source.startsWith("error=")) {
-  document.querySelector("h1").textContent = "แคปทั้งหน้าไม่สำเร็จ";
-  message(decodeURIComponent(source.slice(6)), true);
+  document.querySelector("h1").textContent = t("capture_failed");
+  message(t(source.slice(6)) || t("error_generic"), true);
 } else {
   try {
     if (!source) throw new Error("Missing capture");
@@ -765,9 +773,9 @@ if (source.startsWith("error=")) {
     ready = true;
     setZoom(fitWidth(), true, true);
     updateControls();
-    message("พร้อมบันทึกทั้งหน้า");
+    message(t("capture_ready"));
   } catch {
-    document.querySelector("h1").textContent = "เปิดภาพแคปไม่สำเร็จ";
-    message("ไม่พบภาพแคปที่สมบูรณ์ กลับไปที่หน้าเว็บแล้วกดไอคอน Gogi Snap ใหม่", true);
+    document.querySelector("h1").textContent = t("capture_open_failed");
+    message(t("capture_missing"), true);
   }
 }

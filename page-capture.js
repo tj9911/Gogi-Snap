@@ -1,5 +1,6 @@
 (() => {
   if (globalThis.gogiSnapPage) return;
+  class CaptureError extends Error {}
   let session;
   const scrollKeys = new Set(["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "PageUp", "PageDown", "Home", "End", " "]);
 
@@ -59,7 +60,7 @@
           element.clientWidth >= session.initial.viewWidth * 0.7 &&
           element.clientHeight >= session.initial.viewHeight * 0.7 &&
           style.visibility === "visible" && element.getClientRects().length) {
-        throw new Error("เนื้อหาหลักอยู่ในกรอบเลื่อนแยก จึงแคปทั้งกรอบไม่ได้");
+        throw new CaptureError("error_nested_scroll");
       }
       if (style.position === "sticky" && scrollsWithDocument(element)) {
         session.sticky.add(element);
@@ -95,7 +96,7 @@
     window.scrollTo({left: current.initial.x, top: current.initial.y, behavior: "instant"});
     revert(current.scrollStyles);
     if (Math.abs(window.scrollX - current.initial.x) > 1 || Math.abs(window.scrollY - current.initial.y) > 1) {
-      throw new Error("หน้าเว็บคืนตำแหน่งเลื่อนเดิมไม่ได้");
+      throw new CaptureError("error_restore_failed");
     }
   }
 
@@ -106,12 +107,12 @@
 
   function start() {
     if (session) stop();
-    if (!document.scrollingElement) throw new Error("หน้าเว็บยังไม่พร้อม ลองใหม่เมื่อโหลดเสร็จ");
+    if (!document.scrollingElement) throw new CaptureError("error_page_not_ready");
     const initial = measure();
-    if (initial.scale !== 1) throw new Error("กรุณาคืนการซูมแบบหนีบหน้าจอก่อนแคป");
+    if (initial.scale !== 1) throw new CaptureError("error_pinch_zoom");
     if (document.scrollingElement.scrollWidth > document.scrollingElement.clientWidth &&
         getComputedStyle(document.scrollingElement).direction === "rtl") {
-      throw new Error("ยังแคปหน้าแนวกว้างที่เลื่อนจากขวาไปซ้ายไม่ได้");
+      throw new CaptureError("error_right_to_left");
     }
     session = {
       initial, overlays: [], scrollStyles: [], sticky: new WeakSet(),
@@ -147,7 +148,7 @@
       const deadline = setTimeout(() => {
         cancelAnimationFrame(first);
         cancelAnimationFrame(second);
-        reject(new Error("หน้าเว็บหยุดแสดงภาพระหว่างแคป ลองเปิดแท็บเดิมแล้วแคปใหม่"));
+        reject(new CaptureError("error_page_inactive"));
       }, 1500);
     });
   }
@@ -167,13 +168,13 @@
     if (loading.length) {
       const deadline = Date.now() + 2200;
       while (loading.some(image => !image.complete)) {
-        if (Date.now() >= deadline) throw new Error("มีรูปบนหน้าเว็บที่ยังโหลดไม่เสร็จ ลองแคปใหม่เมื่อโหลดครบ");
+        if (Date.now() >= deadline) throw new CaptureError("error_images_loading");
         await new Promise(resolve => setTimeout(resolve, 100));
       }
     }
     handleOverlays(first);
     await repaint();
-    if (!session || session.interrupted) throw new Error("มีการใช้งานหน้าเว็บระหว่างแคป กรุณารอให้แคปเสร็จ");
+    if (!session || session.interrupted) throw new CaptureError("error_page_interaction");
     return measure();
   }
 
@@ -184,11 +185,11 @@
         stop();
         return {ok: true};
       }
-      if (!session || session.interrupted) throw new Error("การแคปถูกขัดจังหวะ กรุณารอให้แคปเสร็จก่อนใช้งานหน้าเว็บ");
+      if (!session || session.interrupted) throw new CaptureError("error_interrupted");
       refreshTimeout();
       return command === "move" ? await move(...args) : measure();
     } catch (error) {
-      return {error: error.message};
+      return {error: error instanceof CaptureError ? error.message : "error_generic"};
     }
   };
 })();

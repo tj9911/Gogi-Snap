@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="th">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,57 +13,57 @@
     <header class="top">
       <div class="identity">
         <span class="brand">GOGI SNAP</span>
-        <h1>แก้ไขภาพทั้งหน้า</h1>
+        <h1 data-i18n="editor_title"></h1>
       </div>
       <div class="actions">
-        <button id="save-png" class="primary" disabled>บันทึก PNG</button>
-        <button id="save-pdf" disabled>บันทึก PDF</button>
+        <button id="save-png" class="primary" data-i18n="save_png" disabled></button>
+        <button id="save-pdf" data-i18n="save_pdf" disabled></button>
       </div>
     </header>
     <div id="workspace" hidden>
-      <div class="toolbar" aria-label="เครื่องมือแก้ไข">
-        <div class="tools" role="group" aria-label="โหมดแก้ไข">
-          <button type="button" data-tool="pan" aria-pressed="true">เลื่อนภาพ</button>
-          <button type="button" data-tool="crop" aria-pressed="false">ครอป</button>
-          <button type="button" data-tool="text" aria-pressed="false">ข้อความ</button>
-          <button type="button" data-tool="highlight" aria-pressed="false">ไฮไลต์</button>
+      <div class="toolbar" data-i18n-aria="editor_tools">
+        <div class="tools" role="group" data-i18n-aria="tool_modes">
+          <button type="button" data-tool="pan" data-i18n="tool_pan" aria-pressed="true"></button>
+          <button type="button" data-tool="crop" data-i18n="tool_crop" aria-pressed="false"></button>
+          <button type="button" data-tool="text" data-i18n="tool_text" aria-pressed="false"></button>
+          <button type="button" data-tool="highlight" data-i18n="tool_highlight" aria-pressed="false"></button>
         </div>
         <div class="tools">
-          <button id="done-crop" class="primary" hidden disabled>Done Crop</button>
-          <button id="undo" disabled>Undo</button>
-          <button id="reset" disabled>ล้างครอป</button>
+          <button id="done-crop" class="primary" data-i18n="done_crop" hidden disabled></button>
+          <button id="undo" data-i18n="undo" disabled></button>
+          <button id="reset" data-i18n="clear_crop" disabled></button>
         </div>
-        <div class="tools zoom" role="group" aria-label="ซูม">
-          <button id="zoom-out" aria-label="ซูมออก">−</button>
-          <output id="zoom-level" aria-label="ระดับซูม">100%</output>
-          <button id="zoom-in" aria-label="ซูมเข้า">+</button>
-          <button id="fit">พอดีกว้าง</button>
+        <div class="tools zoom" role="group" data-i18n-aria="zoom">
+          <button id="zoom-out" data-i18n-aria="zoom_out">−</button>
+          <output id="zoom-level" data-i18n-aria="zoom_level">100%</output>
+          <button id="zoom-in" data-i18n-aria="zoom_in">+</button>
+          <button id="fit" data-i18n="fit_width"></button>
         </div>
       </div>
       <div class="guidance">
-        <div id="text-options" class="tools" role="group" aria-label="รูปแบบเลเยอร์ข้อความ" hidden>
-          <button type="button" data-format="bold" aria-pressed="false" aria-label="ตัวหนา" title="ตัวหนา">B</button>
-          <button type="button" data-format="italic" aria-pressed="false" aria-label="ตัวเอียง" title="ตัวเอียง">I</button>
-          <button type="button" data-format="underline" aria-pressed="false" aria-label="ขีดเส้นใต้" title="ขีดเส้นใต้">U</button>
-          <button id="edit-text" type="button">แก้ข้อความ</button>
-          <label class="color-field">สีตัวอักษร <input id="text-color" type="color" value="#10202a"></label>
-          <label class="color-field">สีพื้นกล่อง <input id="text-background" type="color" value="#ffffff"></label>
-          <label class="color-field"><input id="text-fill" type="checkbox"> ใช้พื้นกล่อง</label>
+        <div id="text-options" class="tools" role="group" data-i18n-aria="text_format" hidden>
+          <button type="button" data-format="bold" aria-pressed="false" data-i18n-aria="bold" data-i18n-title="bold">B</button>
+          <button type="button" data-format="italic" aria-pressed="false" data-i18n-aria="italic" data-i18n-title="italic">I</button>
+          <button type="button" data-format="underline" aria-pressed="false" data-i18n-aria="underline" data-i18n-title="underline">U</button>
+          <button id="edit-text" type="button" data-i18n="edit_text"></button>
+          <label class="color-field"><span data-i18n="text_color"></span> <input id="text-color" type="color" value="#10202a"></label>
+          <label class="color-field"><span data-i18n="box_color"></span> <input id="text-background" type="color" value="#ffffff"></label>
+          <label class="color-field"><input id="text-fill" type="checkbox"> <span data-i18n="use_box_background"></span></label>
         </div>
         <div id="highlight-options" class="tools" hidden>
-          <label class="color-field">สีไฮไลต์ <input id="highlight-color" type="color" value="#ffdc19"></label>
+          <label class="color-field"><span data-i18n="highlight_color"></span> <input id="highlight-color" type="color" value="#ffdc19"></label>
         </div>
-        <span id="hint">ลากภาพหรือใช้ล้อเมาส์เพื่อเลื่อน</span>
+        <span id="hint" data-i18n="hint_pan"></span>
       </div>
-      <div class="preview" id="preview" tabindex="0" aria-label="ภาพตัวอย่าง">
+      <div class="preview" id="preview" tabindex="0" data-i18n-aria="preview">
         <div id="frame" data-tool="pan">
           <div id="scene">
-            <img id="shot" alt="ภาพแคปทั้งหน้าเว็บ" draggable="false">
+            <img id="shot" data-i18n-alt="full_page_image" draggable="false">
             <svg id="annotations" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
             <div id="box" hidden></div>
             <div id="layer-box" hidden>
               <textarea id="text-input" rows="1" maxlength="600" spellcheck="false" autocomplete="off"
-                aria-label="ข้อความบนภาพ" placeholder="พิมพ์ข้อความ…" hidden></textarea>
+                data-i18n-aria="image_text" data-i18n-placeholder="type_text" hidden></textarea>
               <span class="layer-handle" data-corner="nw" aria-hidden="true"></span>
               <span class="layer-handle" data-corner="ne" aria-hidden="true"></span>
               <span class="layer-handle" data-corner="sw" aria-hidden="true"></span>
@@ -74,7 +74,7 @@
       </div>
     </div>
     <div class="foot">
-      <span id="status" role="status">กำลังโหลดภาพแคป…</span>
+      <span id="status" role="status" data-i18n="loading_capture"></span>
       <span id="dimensions"></span>
     </div>
   </main>
