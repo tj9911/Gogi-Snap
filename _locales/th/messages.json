@@ -1,0 +1,281 @@
+{
+  "ui_language": {
+    "message": "th"
+  },
+  "extension_description": {
+    "message": "แคปเว็บทั้งหน้า ครอป ใส่ข้อความและไฮไลต์ แล้วบันทึกเป็น PNG หรือ PDF"
+  },
+  "action_title": {
+    "message": "Gogi Snap · แคปทั้งหน้า"
+  },
+  "editor_title": {
+    "message": "แก้ไขภาพทั้งหน้า"
+  },
+  "save_png": {
+    "message": "บันทึก PNG"
+  },
+  "save_pdf": {
+    "message": "บันทึก PDF"
+  },
+  "editor_tools": {
+    "message": "เครื่องมือแก้ไข"
+  },
+  "tool_modes": {
+    "message": "โหมดแก้ไข"
+  },
+  "tool_pan": {
+    "message": "เลื่อนภาพ"
+  },
+  "tool_crop": {
+    "message": "ครอป"
+  },
+  "tool_text": {
+    "message": "ข้อความ"
+  },
+  "tool_highlight": {
+    "message": "ไฮไลต์"
+  },
+  "done_crop": {
+    "message": "ใช้กรอบครอป"
+  },
+  "undo": {
+    "message": "ย้อนกลับ"
+  },
+  "clear_crop": {
+    "message": "ล้างครอป"
+  },
+  "zoom": {
+    "message": "ซูม"
+  },
+  "zoom_out": {
+    "message": "ซูมออก"
+  },
+  "zoom_level": {
+    "message": "ระดับซูม"
+  },
+  "zoom_in": {
+    "message": "ซูมเข้า"
+  },
+  "fit_width": {
+    "message": "พอดีกว้าง"
+  },
+  "text_format": {
+    "message": "รูปแบบเลเยอร์ข้อความ"
+  },
+  "bold": {
+    "message": "ตัวหนา"
+  },
+  "italic": {
+    "message": "ตัวเอียง"
+  },
+  "underline": {
+    "message": "ขีดเส้นใต้"
+  },
+  "edit_text": {
+    "message": "แก้ข้อความ"
+  },
+  "finish_text": {
+    "message": "เสร็จสิ้นข้อความ"
+  },
+  "text_color": {
+    "message": "สีตัวอักษร"
+  },
+  "box_color": {
+    "message": "สีพื้นกล่อง"
+  },
+  "use_box_background": {
+    "message": "ใช้พื้นกล่อง"
+  },
+  "highlight_color": {
+    "message": "สีไฮไลต์"
+  },
+  "preview": {
+    "message": "ภาพตัวอย่าง"
+  },
+  "full_page_image": {
+    "message": "ภาพแคปทั้งหน้าเว็บ"
+  },
+  "image_text": {
+    "message": "ข้อความบนภาพ"
+  },
+  "type_text": {
+    "message": "พิมพ์ข้อความ…"
+  },
+  "loading_capture": {
+    "message": "กำลังโหลดภาพแคป…"
+  },
+  "hint_pan": {
+    "message": "ลากภาพหรือใช้ล้อเมาส์เพื่อเลื่อน"
+  },
+  "hint_crop": {
+    "message": "ลากกรอบครอป แล้วกดใช้กรอบครอปเพื่อดูภาพหลังตัด"
+  },
+  "hint_text": {
+    "message": "ลากสร้างกล่องแล้วพิมพ์ ลากกล่องเพื่อย้าย หรือลากมุมเพื่อปรับขนาดตัวอักษร"
+  },
+  "hint_highlight": {
+    "message": "ลากเพื่อระบายไฮไลต์ หรือคลิกเส้นเดิมเพื่อเปลี่ยนสี"
+  },
+  "crop_dimensions": {
+    "message": "พื้นที่ครอป $width$ × $height$ px",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "full_dimensions": {
+    "message": "ทั้งหน้า $width$ × $height$ px",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "crop_cleared": {
+    "message": "กลับมาใช้ภาพทั้งหน้า"
+  },
+  "crop_applied": {
+    "message": "แสดงภาพหลังตัดแล้ว"
+  },
+  "crop_selected": {
+    "message": "เลือกพื้นที่แล้ว กดใช้กรอบครอปเพื่อดูภาพหลังตัด"
+  },
+  "text_saved": {
+    "message": "บันทึกข้อความบนภาพแล้ว"
+  },
+  "undone": {
+    "message": "ย้อนกลับแล้ว"
+  },
+  "highlight_changed": {
+    "message": "เปลี่ยนสีไฮไลต์แล้ว"
+  },
+  "highlight_selected": {
+    "message": "เลือกไฮไลต์แล้ว เปลี่ยนสีได้"
+  },
+  "highlight_added": {
+    "message": "เพิ่มไฮไลต์แล้ว"
+  },
+  "export_preparing": {
+    "message": "กำลังเตรียม $format$…",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      }
+    }
+  },
+  "export_pdf_progress": {
+    "message": "กำลังเตรียม PDF หน้า $page$ / $total$",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "export_started": {
+    "message": "เริ่มดาวน์โหลด $format$ แล้ว",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      }
+    }
+  },
+  "export_failed": {
+    "message": "บันทึก $format$ ไม่สำเร็จ ลองบันทึกอีกครั้งหรือเลือกพื้นที่เล็กลง",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      }
+    }
+  },
+  "capture_failed": {
+    "message": "แคปทั้งหน้าไม่สำเร็จ"
+  },
+  "capture_ready": {
+    "message": "พร้อมบันทึกทั้งหน้า"
+  },
+  "capture_open_failed": {
+    "message": "เปิดภาพแคปไม่สำเร็จ"
+  },
+  "capture_missing": {
+    "message": "ไม่พบภาพแคปที่สมบูรณ์ กลับไปที่หน้าเว็บแล้วกดไอคอน Gogi Snap ใหม่"
+  },
+  "error_generic": {
+    "message": "Chrome หยุดการแคปหรือประมวลผลภาพไม่ได้ ลองโหลดหน้าใหม่แล้วแคปอีกครั้ง"
+  },
+  "error_page_unreachable": {
+    "message": "ติดต่อหน้าเว็บไม่ได้ หน้าอาจถูกโหลดใหม่"
+  },
+  "error_restricted": {
+    "message": "Chrome ไม่อนุญาตให้เลื่อนแคปหน้านี้ ลองเปิดหน้าเว็บ HTTP หรือ HTTPS ทั่วไป"
+  },
+  "error_no_document": {
+    "message": "เปิดหน้าเว็บใหม่แล้วลองอีกครั้ง"
+  },
+  "error_empty_page": {
+    "message": "หน้าเว็บไม่มีพื้นที่ให้แคป"
+  },
+  "error_large_image": {
+    "message": "หน้าใหญ่เกินขนาดภาพที่รองรับ ลองลดการซูมของ Chrome แล้วแคปใหม่"
+  },
+  "error_too_many_tiles": {
+    "message": "หน้านี้ต้องแคปหลายช่วงเกินขีดจำกัด ลองขยายหน้าต่างหรือลดการซูมของ Chrome"
+  },
+  "error_memory": {
+    "message": "หน่วยความจำไม่พอสำหรับต่อภาพขนาดนี้"
+  },
+  "error_page_resized": {
+    "message": "ขนาดหน้าเว็บเปลี่ยนระหว่างแคป รอให้หน้าโหลดเสร็จแล้วลองอีกครั้ง"
+  },
+  "error_page_scrolled": {
+    "message": "หน้าเว็บเลื่อนระหว่างแคป กรุณารอให้แคปเสร็จก่อนเลื่อนหน้า"
+  },
+  "error_viewport_mismatch": {
+    "message": "ขนาดภาพจาก Chrome ไม่ตรงกับพื้นที่หน้าเว็บ"
+  },
+  "error_gap": {
+    "message": "เลื่อนแคปต่อไม่ได้หรือพบช่องว่างระหว่างภาพ"
+  },
+  "error_restore_unconfirmed": {
+    "message": "ยืนยันการคืนตำแหน่งเลื่อนเดิมไม่ได้ อาจมีการเปลี่ยนหน้าระหว่างแคป"
+  },
+  "error_tab_switched": {
+    "message": "มีการสลับแท็บระหว่างแคป กลับไปที่หน้าเว็บแล้วลองอีกครั้ง"
+  },
+  "error_nested_scroll": {
+    "message": "เนื้อหาหลักอยู่ในกรอบเลื่อนแยก จึงแคปทั้งกรอบไม่ได้"
+  },
+  "error_restore_failed": {
+    "message": "หน้าเว็บคืนตำแหน่งเลื่อนเดิมไม่ได้"
+  },
+  "error_page_not_ready": {
+    "message": "หน้าเว็บยังไม่พร้อม ลองใหม่เมื่อโหลดเสร็จ"
+  },
+  "error_pinch_zoom": {
+    "message": "กรุณาคืนการซูมแบบหนีบหน้าจอก่อนแคป"
+  },
+  "error_right_to_left": {
+    "message": "ยังแคปหน้าแนวกว้างที่เลื่อนจากขวาไปซ้ายไม่ได้"
+  },
+  "error_page_inactive": {
+    "message": "หน้าเว็บหยุดแสดงภาพระหว่างแคป ลองเปิดแท็บเดิมแล้วแคปใหม่"
+  },
+  "error_images_loading": {
+    "message": "มีรูปบนหน้าเว็บที่ยังโหลดไม่เสร็จ ลองแคปใหม่เมื่อโหลดครบ"
+  },
+  "error_page_interaction": {
+    "message": "มีการใช้งานหน้าเว็บระหว่างแคป กรุณารอให้แคปเสร็จ"
+  },
+  "error_interrupted": {
+    "message": "การแคปถูกขัดจังหวะ กรุณารอให้แคปเสร็จก่อนใช้งานหน้าเว็บ"
+  }
+}

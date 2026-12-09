@@ -1,6 +1,6 @@
 const pending = new Map();
 const editor = chrome.runtime.getURL("crop.html");
-const actionTitle = "Gogi Snap · แคปทั้งหน้า";
+const actionTitle = chrome.i18n.getMessage("action_title");
 const chunkSize = 512 * 1024;
 const maxSide = 32767;
 const maxPixels = 64_000_000;
@@ -24,7 +24,7 @@ async function stitch(tab, checkActive) {
       func: (command, args) => globalThis.gogiSnapPage(command, ...args),
       args: [command, args]
     });
-    if (!frame?.result) throw new CaptureError("ติดต่อหน้าเว็บไม่ได้ หน้าอาจถูกโหลดใหม่");
+    if (!frame?.result) throw new CaptureError("error_page_unreachable");
     if (frame.result.error) throw new CaptureError(frame.result.error);
     return frame.result;
   }
@@ -34,10 +34,10 @@ async function stitch(tab, checkActive) {
       target: {tabId: tab.id},
       files: ["page-capture.js"]
     }).catch(() => {
-      throw new CaptureError("Chrome ไม่อนุญาตให้เลื่อนแคปหน้านี้ ลองเปิดหน้าเว็บ HTTP หรือ HTTPS ทั่วไป");
+      throw new CaptureError("error_restricted");
     });
     documentId = frame?.documentId;
-    if (!documentId) throw new CaptureError("เปิดหน้าเว็บใหม่แล้วลองอีกครั้ง");
+    if (!documentId) throw new CaptureError("error_no_document");
     started = true;
     await checkActive();
     const initial = await run("start");
@@ -46,22 +46,22 @@ async function stitch(tab, checkActive) {
     const fullHeight = Math.round(height * dpr);
     const tileWidth = Math.round(viewWidth * dpr);
     const tileHeight = Math.round(viewHeight * dpr);
-    if (fullWidth < 1 || fullHeight < 1) throw new CaptureError("หน้าเว็บไม่มีพื้นที่ให้แคป");
+    if (fullWidth < 1 || fullHeight < 1) throw new CaptureError("error_empty_page");
     if (Math.max(fullWidth, fullHeight) > maxSide || fullWidth * fullHeight > maxPixels) {
-      throw new CaptureError("หน้าใหญ่เกินขนาดภาพที่รองรับ ลองลดการซูมของ Chrome แล้วแคปใหม่");
+      throw new CaptureError("error_large_image");
     }
     const columns = 1 + Math.ceil(Math.max(0, width - viewWidth) / Math.max(1, viewWidth - overlap));
     const rows = 1 + Math.ceil(Math.max(0, height - viewHeight) / Math.max(1, viewHeight - overlap));
-    if (columns * rows > 100) throw new CaptureError("หน้านี้ต้องแคปหลายช่วงเกินขีดจำกัด ลองขยายหน้าต่างหรือลดการซูมของ Chrome");
+    if (columns * rows > 100) throw new CaptureError("error_too_many_tiles");
 
     output = new OffscreenCanvas(fullWidth, fullHeight);
     const context = output.getContext("2d", {alpha: false});
-    if (!context) throw new CaptureError("หน่วยความจำไม่พอสำหรับต่อภาพขนาดนี้");
+    if (!context) throw new CaptureError("error_memory");
     function verify(state) {
       if (state.width !== width || state.height !== height ||
           state.viewWidth !== viewWidth || state.viewHeight !== viewHeight ||
           state.dpr !== dpr || state.scale !== 1) {
-        throw new CaptureError("ขนาดหน้าเว็บเปลี่ยนระหว่างแคป รอให้หน้าโหลดเสร็จแล้วลองอีกครั้ง");
+        throw new CaptureError("error_page_resized");
       }
     }
 
@@ -87,7 +87,7 @@ async function stitch(tab, checkActive) {
         const after = await run("measure");
         verify(after);
         if (after.x !== position.x || after.y !== position.y) {
-          throw new CaptureError("หน้าเว็บเลื่อนระหว่างแคป กรุณารอให้แคปเสร็จก่อนเลื่อนหน้า");
+          throw new CaptureError("error_page_scrolled");
         }
 
         const bitmap = await createImageBitmap(await (await fetch(data)).blob());
@@ -96,14 +96,14 @@ async function stitch(tab, checkActive) {
           const top = Math.round(position.y * dpr);
           // Viewport dimensions exclude the document scrollbars.
           if (tileWidth > bitmap.width + 1 || tileHeight > bitmap.height + 1) {
-            throw new CaptureError("ขนาดภาพจาก Chrome ไม่ตรงกับพื้นที่หน้าเว็บ");
+            throw new CaptureError("error_viewport_mismatch");
           }
           const right = Math.min(fullWidth, left + Math.min(tileWidth, bitmap.width));
           const bottom = Math.min(fullHeight, top + Math.min(tileHeight, bitmap.height));
           if (left < 0 || top < 0 || left > coveredX || top > coveredY ||
               right <= coveredX || bottom <= coveredY ||
               (rowStart !== undefined && (top !== rowStart || bottom < rowEnd))) {
-            throw new CaptureError("เลื่อนแคปต่อไม่ได้หรือพบช่องว่างระหว่างภาพ");
+            throw new CaptureError("error_gap");
           }
           rowStart ??= top;
           rowEnd ??= bottom;
@@ -128,7 +128,7 @@ async function stitch(tab, checkActive) {
         await run("finish");
       } catch (error) {
         // The page-side timer also restores the page if the worker stops responding.
-        throw new CaptureError("ยืนยันการคืนตำแหน่งเลื่อนเดิมไม่ได้ อาจมีการเปลี่ยนหน้าระหว่างแคป", {cause: error});
+        throw new CaptureError("error_restore_unconfirmed", {cause: error});
       }
     }
   }
@@ -147,7 +147,7 @@ chrome.action.onClicked.addListener(async tab => {
   async function checkActive() {
     const [active] = await chrome.tabs.query({active: true, windowId: tab.windowId});
     if (switched || active?.id !== tab.id) {
-      throw new CaptureError("มีการสลับแท็บระหว่างแคป กลับไปที่หน้าเว็บแล้วลองอีกครั้ง");
+      throw new CaptureError("error_tab_switched");
     }
   }
   try {
@@ -164,12 +164,13 @@ chrome.action.onClicked.addListener(async tab => {
     await chrome.tabs.create({url: editor + "#" + token, windowId: tab.windowId, index: tab.index + 1});
   } catch (error) {
     if (token) pending.delete(token);
-    const detail = error instanceof CaptureError ? error.message : "Chrome หยุดการแคปหรือประมวลผลภาพไม่ได้ ลองโหลดหน้าใหม่แล้วแคปอีกครั้ง";
+    const key = error instanceof CaptureError ? error.message : "error_generic";
+    const detail = chrome.i18n.getMessage(key) || chrome.i18n.getMessage("error_generic");
     await chrome.action.setBadgeBackgroundColor({tabId: tab.id, color: "#a53149"}).catch(() => {});
     await chrome.action.setBadgeText({tabId: tab.id, text: "!"}).catch(() => {});
     await chrome.action.setTitle({tabId: tab.id, title: "Gogi Snap · " + detail}).catch(() => {});
     await chrome.tabs.create({
-      url: editor + "#error=" + encodeURIComponent(detail),
+      url: editor + "#error=" + key,
       windowId: tab.windowId,
       index: tab.index + 1,
       active: !switched
