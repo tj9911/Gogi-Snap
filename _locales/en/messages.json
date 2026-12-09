@@ -1,0 +1,281 @@
+{
+  "ui_language": {
+    "message": "en"
+  },
+  "extension_description": {
+    "message": "Capture full web pages, crop and annotate screenshots, and save as PNG or PDF."
+  },
+  "action_title": {
+    "message": "Gogi Snap · Capture full page"
+  },
+  "editor_title": {
+    "message": "Edit full-page capture"
+  },
+  "save_png": {
+    "message": "Save PNG"
+  },
+  "save_pdf": {
+    "message": "Save PDF"
+  },
+  "editor_tools": {
+    "message": "Editing tools"
+  },
+  "tool_modes": {
+    "message": "Edit modes"
+  },
+  "tool_pan": {
+    "message": "Pan"
+  },
+  "tool_crop": {
+    "message": "Crop"
+  },
+  "tool_text": {
+    "message": "Text"
+  },
+  "tool_highlight": {
+    "message": "Highlight"
+  },
+  "done_crop": {
+    "message": "Apply crop"
+  },
+  "undo": {
+    "message": "Undo"
+  },
+  "clear_crop": {
+    "message": "Clear crop"
+  },
+  "zoom": {
+    "message": "Zoom"
+  },
+  "zoom_out": {
+    "message": "Zoom out"
+  },
+  "zoom_level": {
+    "message": "Zoom level"
+  },
+  "zoom_in": {
+    "message": "Zoom in"
+  },
+  "fit_width": {
+    "message": "Fit width"
+  },
+  "text_format": {
+    "message": "Text layer formatting"
+  },
+  "bold": {
+    "message": "Bold"
+  },
+  "italic": {
+    "message": "Italic"
+  },
+  "underline": {
+    "message": "Underline"
+  },
+  "edit_text": {
+    "message": "Edit text"
+  },
+  "finish_text": {
+    "message": "Done editing text"
+  },
+  "text_color": {
+    "message": "Text color"
+  },
+  "box_color": {
+    "message": "Box background"
+  },
+  "use_box_background": {
+    "message": "Use box background"
+  },
+  "highlight_color": {
+    "message": "Highlight color"
+  },
+  "preview": {
+    "message": "Preview"
+  },
+  "full_page_image": {
+    "message": "Full-page screenshot"
+  },
+  "image_text": {
+    "message": "Text on image"
+  },
+  "type_text": {
+    "message": "Type text…"
+  },
+  "loading_capture": {
+    "message": "Loading capture…"
+  },
+  "hint_pan": {
+    "message": "Drag the image or use the scroll wheel to move around."
+  },
+  "hint_crop": {
+    "message": "Drag to select an area, then choose Apply crop to preview it."
+  },
+  "hint_text": {
+    "message": "Drag to create a text box. Drag the box to move it or pull a corner to resize the text."
+  },
+  "hint_highlight": {
+    "message": "Drag to highlight or click an existing stroke to change its color."
+  },
+  "crop_dimensions": {
+    "message": "Cropped area $width$ × $height$ px",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "full_dimensions": {
+    "message": "Full page $width$ × $height$ px",
+    "placeholders": {
+      "width": {
+        "content": "$1"
+      },
+      "height": {
+        "content": "$2"
+      }
+    }
+  },
+  "crop_cleared": {
+    "message": "Showing the full page again"
+  },
+  "crop_applied": {
+    "message": "Showing the cropped image"
+  },
+  "crop_selected": {
+    "message": "Area selected. Choose Apply crop to preview it."
+  },
+  "text_saved": {
+    "message": "Text saved on the image"
+  },
+  "undone": {
+    "message": "Change undone"
+  },
+  "highlight_changed": {
+    "message": "Highlight color changed"
+  },
+  "highlight_selected": {
+    "message": "Highlight selected. You can change its color."
+  },
+  "highlight_added": {
+    "message": "Highlight added"
+  },
+  "export_preparing": {
+    "message": "Preparing $format$…",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      }
+    }
+  },
+  "export_pdf_progress": {
+    "message": "Preparing PDF page $page$ of $total$…",
+    "placeholders": {
+      "page": {
+        "content": "$1"
+      },
+      "total": {
+        "content": "$2"
+      }
+    }
+  },
+  "export_started": {
+    "message": "$format$ download started",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      }
+    }
+  },
+  "export_failed": {
+    "message": "Couldn't save $format$. Try again or select a smaller area.",
+    "placeholders": {
+      "format": {
+        "content": "$1"
+      }
+    }
+  },
+  "capture_failed": {
+    "message": "Couldn't capture the full page"
+  },
+  "capture_ready": {
+    "message": "Ready to save the full page"
+  },
+  "capture_open_failed": {
+    "message": "Couldn't open the capture"
+  },
+  "capture_missing": {
+    "message": "No complete capture is available. Return to the web page and click the Gogi Snap icon again."
+  },
+  "error_generic": {
+    "message": "Chrome stopped the capture or couldn't process the image. Reload the page and try again."
+  },
+  "error_page_unreachable": {
+    "message": "Couldn't reach the page. It may have reloaded."
+  },
+  "error_restricted": {
+    "message": "Chrome doesn't allow scrolling capture on this page. Try a regular HTTP or HTTPS page."
+  },
+  "error_no_document": {
+    "message": "Reopen the web page and try again."
+  },
+  "error_empty_page": {
+    "message": "There's nothing to capture on this page."
+  },
+  "error_large_image": {
+    "message": "This page exceeds the supported image size. Reduce Chrome's zoom and try again."
+  },
+  "error_too_many_tiles": {
+    "message": "This page needs too many captures. Enlarge the window or reduce Chrome's zoom."
+  },
+  "error_memory": {
+    "message": "Not enough memory to combine the captures at this size."
+  },
+  "error_page_resized": {
+    "message": "The page changed size during capture. Wait for it to finish loading and try again."
+  },
+  "error_page_scrolled": {
+    "message": "The page scrolled during capture. Wait for capture to finish before scrolling."
+  },
+  "error_viewport_mismatch": {
+    "message": "The size of Chrome's capture doesn't match the page viewport."
+  },
+  "error_gap": {
+    "message": "Couldn't scroll any farther or found a gap between captures."
+  },
+  "error_restore_unconfirmed": {
+    "message": "Couldn't confirm the original scroll position was restored. The page may have changed during capture."
+  },
+  "error_tab_switched": {
+    "message": "You switched tabs during capture. Return to the web page and try again."
+  },
+  "error_nested_scroll": {
+    "message": "The main content uses a separate scrolling area, so it can't be captured in full."
+  },
+  "error_restore_failed": {
+    "message": "Couldn't restore the original scroll position."
+  },
+  "error_page_not_ready": {
+    "message": "The page isn't ready. Try again after it finishes loading."
+  },
+  "error_pinch_zoom": {
+    "message": "Reset pinch zoom before capturing the page."
+  },
+  "error_right_to_left": {
+    "message": "Wide pages that scroll from right to left aren't supported yet."
+  },
+  "error_page_inactive": {
+    "message": "The page stopped rendering during capture. Reopen the same tab and try again."
+  },
+  "error_images_loading": {
+    "message": "Some images are still loading. Try again once they finish."
+  },
+  "error_page_interaction": {
+    "message": "The page was used during capture. Wait for capture to finish."
+  },
+  "error_interrupted": {
+    "message": "Capture was interrupted. Wait for capture to finish before using the page."
+  }
+}
