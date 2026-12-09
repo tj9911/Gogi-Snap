@@ -12,7 +12,7 @@
 
 ## 편집 화면 예시
 
-![태국어 텍스트, 분홍색 텍스트 상자, 분홍색과 파란색 형광펜 표시가 있는 Gogi Snap 편집 화면](docs/editor-preview.png)
+![한국어 메뉴와 한글 텍스트, 분홍색과 파란색 형광펜 표시가 있는 Gogi Snap 편집 화면](docs/editor-preview-ko.png)
 
 ## Windows용 Chrome에 설치하기
 
