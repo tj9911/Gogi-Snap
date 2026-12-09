@@ -12,7 +12,7 @@ Menus and alerts follow Chrome's display language. Gogi Snap supports Thai, Engl
 
 ## Editor preview
 
-![Gogi Snap editor with Thai text, a pink text box, and pink and blue highlights](docs/editor-preview.png)
+![Gogi Snap editor with English menus, Thai and English text, and pink and blue highlights](docs/editor-preview-en.png)
 
 ## Install in Chrome on Windows
 
